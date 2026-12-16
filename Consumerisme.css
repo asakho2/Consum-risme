@@ -178,23 +178,44 @@ background-color: rgb(251, 233, 183);
     to {transform: translateY(100%);}
 }
 
+/*lines up image 5 to the center 20% to the right*/
 @keyframes slideCenterRight1 {
-    from {transform: translate(-50%, -50%) translateX(-100%);}
-    to {transform: translate(-50%, -50%) translateX(20%);}
+from {transform: translate(-50%, -50%);}
+    to {transform: translate(20%, -50%);}
 }
 
+/*lines up image 4 to the center 40% to the right*/
 @keyframes slideCenterRight2 {
-    from {transform: translate(-50%, -50%) translateX(-100%);}
-    to {transform: translate(-50%, -50%) translateX(40%);}
-}
-@keyframes slideCenterLeft1 {
-    from {transform: translate(-50%, -50%) translateX(-100%);}
-    to {transform: translate(-50%, -50%) translateX(70%);}
+from {transform: translate(-50%, -50%);}
+    to {transform: translate(40%, -50%);}
 }
 
+/*lines up image 3 to the center 70% to the right*/
+@keyframes slideCenterLeft1 {
+    from {transform: translate(-50%, -50%);}
+    to {transform: translate(-70%, -50%);}
+}
+
+/*lines up image 2 to the center 90% to the right*/
 @keyframes slideCenterLeft2 {
-    from {transform: translate(-50%, -50%) translateX(-100%);}
-    to {transform: translate(-50%, -50%) translateX(90%);}
+    from {transform: translate(-50%, -50%);}
+    to {transform: translate(-90%, -50%);}
+}
+
+.animate-I5{
+    animation: slideCenterRight1 1s forwards;
+}
+
+.animate-I4{
+    animation: slideCenterRight2 1s forwards;
+}
+
+.animate-I3{
+    animation: slideCenterLeft1 1s forwards;
+}
+
+.animate-I2{
+    animation: slideCenterLeft2 1s forwards;
 }
 
 /*@media (max-width: 768px) {
