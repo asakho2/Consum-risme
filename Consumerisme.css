@@ -113,34 +113,38 @@ body{
 
 @media (max-width: 768px) {
     #image {
-        width: 48px;
-        height: 48px;
+        top: 8px;
+        left: 8px;
+        transform: none;
+        width: 64px;
+        height: 64px;
         animation: fadeIn 1s forwards;
     }
 
     #image1 {
-        width: 22vw;
-        max-width: 180px;
+        width: 28vw;
+        max-width: 220px;
     }
 
     #image2 {
-        width: 13vw;
-        max-width: 120px;
+        width: 17vw;
+        max-width: 150px;
     }
 
     #image3 {
-        width: 15vw;
-        max-width: 140px;
+        width: 19vw;
+        max-width: 170px;
     }
 
     #image4 {
-        width: 11vw;
-        max-width: 100px;
+        width: 14vw;
+        max-width: 120px;
     }
 
     #image5 {
-        width: 22vw;
-        max-width: 180px;
+        width: 28vw;
+        max-width: 220px;
+        left: 15%;
     }
 
     #image1,
