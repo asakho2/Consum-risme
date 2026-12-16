@@ -97,6 +97,21 @@ body{
     animation: fadeIn 1s forwards, slideUp 1s forwards;
 }
 
+#image6{
+position:absolute;
+top: 25%;
+right: 0%;
+height: 25%;
+}
+
+#image7{
+position:absolute;
+top: 75%;
+left: 0%;
+height: 25%;
+rotate: 180deg;
+}
+
 @keyframes fadeIn {
     from {opacity: 0;}
     to {opacity: 1;}
@@ -109,6 +124,30 @@ body{
 @keyframes slideUp {
     from {transform: translateY(100%);}
     to {transform: translateY(-50%);}
+}
+
+@keyframes slideDown {
+    from {transform: translateY(-50%);}
+    to {transform: translateY(100%);}
+}
+
+@keyframes slideCenterRight1 {
+    from {transform: translate(-50%, -50%) translateX(-100%);}
+    to {transform: translate(-50%, -50%) translateX(20%);}
+}
+
+@keyframes slideCenterRight2 {
+    from {transform: translate(-50%, -50%) translateX(-100%);}
+    to {transform: translate(-50%, -50%) translateX(40%);}
+}
+@keyframes slideCenterLeft1 {
+    from {transform: translate(-50%, -50%) translateX(-100%);}
+    to {transform: translate(-50%, -50%) translateX(70%);}
+}
+
+@keyframes slideCenterLeft2 {
+    from {transform: translate(-50%, -50%) translateX(-100%);}
+    to {transform: translate(-50%, -50%) translateX(90%);}
 }
 
 /*@media (max-width: 768px) {
