@@ -112,23 +112,35 @@ body{
 }
 
 @media (max-width: 768px) {
-    body {
-        box-sizing: border-box;
-        min-height: 100vh;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        gap: 16px;
-        padding: 16px;
+    #image {
+        width: 48px;
+        height: 48px;
+        animation: fadeIn 1s forwards;
     }
 
-    #image {
-        position: static;
-        order: -1;
-        transform: none;
-        width: 64px;
-        height: 64px;
-        animation: fadeIn 1s forwards;
+    #image1 {
+        width: 22vw;
+        max-width: 180px;
+    }
+
+    #image2 {
+        width: 13vw;
+        max-width: 120px;
+    }
+
+    #image3 {
+        width: 15vw;
+        max-width: 140px;
+    }
+
+    #image4 {
+        width: 11vw;
+        max-width: 100px;
+    }
+
+    #image5 {
+        width: 22vw;
+        max-width: 180px;
     }
 
     #image1,
@@ -136,23 +148,19 @@ body{
     #image3,
     #image4,
     #image5 {
-        position: static;
-        transform: none;
-        width: 100%;
-        max-width: 32rem;
+        transform: translate(-50%, -50%);
         height: auto;
-        max-height: 65vh;
+        max-height: 45vh;
         object-fit: contain;
         box-sizing: border-box;
-        margin: 0 auto;
         animation: fadeIn 1s forwards;
     }
 
     #learn-more {
-        position: static;
-        order: 1;
-        transform: none;
-        margin-top: 8px;
+        width: 90px;
+        height: 44px;
+        transform: translate(-50%, -50%);
+        font-size: 13px;
         animation: fadeIn 1s forwards;
     }
 }
