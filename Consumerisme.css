@@ -1,3 +1,10 @@
+body{
+    background-color: rgb(250, 237, 221);
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+}
+
 #learn-more{
     height: 50px;
     width: 100px;
@@ -5,11 +12,89 @@
     background-color: midnightblue;
     position: absolute;
     top: 95%;
-    left: 45%;
+    left: 46.25%;
     transform: translate(-50%, -50%);
     font-family: oswald;
     font-size: 15px;
     border-radius: 10px;
+
+        animation: fadeIn 1s forwards, slideUp 1s forwards;
+}
+
+#image{
+    position: absolute;
+    top: 8%;
+    left: 0%;
+    transform: translate(-50%, -50%);
+    width: 100px;
+    height: 100px;
+    opacity: 0;
+    animation: fadeIn 1s forwards, slideUp 1s forwards;
+}
+#image1{
+    position: absolute;
+    top: 50%;
+    left: 37.5%;
+    transform: translate(-50%, -50%);
+    width: 25%;
+    height: 75%;
+    opacity: 0;
+    animation: fadeIn 1s forwards, slideUp 1s forwards;
+}
+#image2{
+    position: absolute;
+    top: 75%;
+    left: 75%;
+    transform: translate(-50%, -50%);
+    width: 15%;
+    height: 45%;
+    opacity: 0;
+    padding: 5px;
+    background-color: aliceblue;
+    border-radius: 10px;
+    animation: fadeIn 1s forwards, slideUp 1s forwards;
+}
+
+#image3{
+    position: absolute;
+    top: 25%;
+    left: 75%;
+    transform: translate(-50%, -50%);
+    width: 17.5%;
+    height: 25%;
+    opacity: 0;
+    padding: 5px;
+    background-color: aliceblue;
+    border-radius: 10px;
+    animation: fadeIn 1s forwards, slideUp 1s forwards;
+}
+
+#image4{
+    position: absolute;
+    top: 25%;
+    left: 12.5%;
+    transform: translate(-50%, -50%);
+    width: 12.5%;
+    height: 25%;
+    opacity: 0;
+    padding: 5px;
+    background-color: aliceblue;
+    border-radius: 10px;
+    animation: fadeIn 1s forwards, slideUp 1s forwards;
+}
+
+#image5{
+    position: absolute;
+    top: 75%;
+    left: 7.5%;
+    transform: translate(-50%, -50%);
+    width: 25%;
+    height: 25%;
+    opacity: 0;
+    padding: 5px;
+    background-color: aliceblue;
+    border-radius: 10px;
+    animation: fadeIn 1s forwards, slideUp 1s forwards;
 }
 
 @keyframes fadeIn {
