@@ -7,7 +7,17 @@ body{
 
 h1{
     position: absolute;
-    top: 5%;
+    top: 2.5%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-family: oswald;
+    font-size: 30px;
+    color: midnightblue;
+}
+
+h2{
+    position: absolute;
+    top: 7.5%;
     left: 50%;
     transform: translate(-50%, -50%);
     font-family: oswald;
@@ -34,7 +44,7 @@ h1{
 #image{
     position: absolute;
     top: 8%;
-    left: 0%;
+    right: 0%;
     transform: translate(-50%, -50%);
     width: 100px;
     height: 100px;
@@ -229,25 +239,45 @@ background-color: rgb(251, 233, 183);
 /* image 5 → left edge, top of the column */
 @keyframes slideCenterRight1 {
     from {transform: translateY(-50%); opacity: 1;}
-    to   {transform: translateY(-50%); opacity: 1; left: 0%; top: 22.5%; height:12.5%; width: 12.5%;}
+    to   {transform: translateY(-50%); opacity: 1; left: 0%; top: 12%; height:12.5%; width: 12.5%;}
 }
 
 /* image 4 → left edge, right below image 5 */
 @keyframes slideCenterRight2 {
     from {transform: translateY(-50%); opacity: 1;}
-    to   {transform: translateY(-50%); opacity: 1; left: 0%; top: 42.5%; height:12.5%; width: 6.25%;}
+    to   {transform: translateY(-50%); opacity: 1; left: 0%; top: 32.5%; height:12.5%; width: 6.25%;}
 }
 
 /* image 3 → left edge, right below image 4 */
 @keyframes slideCenterLeft1 {
     from {transform: translateY(-50%); opacity: 1;}
-    to   {transform: translateY(-50%); opacity: 1; left: 0%; top: 62.5%; height:12.5%; width: 8.75%;}
+    to   {transform: translateY(-50%); opacity: 1; left: 0%; top: 52.5%; height:12.5%; width: 8.75%;}
 }
 
 /* image 2 → next to the column, at the bottom */
 @keyframes slideCenterLeft2 {
     from {transform: translateY(-50%); opacity: 1;}
-    to   {transform: translateY(-50%); opacity: 1; left: 0%; top: 85%; height:22.5%; width: 7.5%;}
+    to   {transform: translateY(-50%); opacity: 1; left: 0%; top: 80%; height:22.5%; width: 7.5%;}
+}
+
+@keyframes SizeUpI5 {
+    from {transform: translateY(-50%); opacity: 1; left: 0%; top: 12%; height:12.5%; width: 12.5%;}
+    to   {transform: translateY(-50%); opacity: 1; left: 0%; top: 12%; height:18.75%; width: 18.75%;}
+}
+
+@keyframes SizeUpI4 {
+    from {transform: translateY(-50%); opacity: 1; left: 0%; top: 32.5%; height:12.5%; width: 6.25%;}
+    to   {transform: translateY(-50%); opacity: 1; left: 0%; top: 32.5%; height:18.75%; width: 9.375%;}
+}
+
+@keyframes SizeUpI3 {
+    from {transform: translateY(-50%); opacity: 1; left: 0%; top: 52.5%; height:12.5%; width: 8.75%;}
+    to   {transform: translateY(-50%); opacity: 1; left: 0%; top: 52.5%; height:18.75%; width: 13.075%;}
+}
+
+@keyframes SizeUpI2 {
+    from {transform: translateY(-50%); opacity: 1; left: 0%; top: 80%; height:22.5%; width: 7.5%;}
+    to   {transform: translateY(-50%); opacity: 1; left: 0%; top: 80%; height:33.75%; width: 11.25%;}
 }
 
 #image5.animate-I5{
