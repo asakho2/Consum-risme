@@ -51,7 +51,7 @@ h1{
     opacity: 0;
     animation: fadeIn 1s forwards, slideUp 1s forwards;
 }
-.image2{
+#image2{
     position: absolute;
     top: 75%;
     left: 75%;
@@ -65,7 +65,7 @@ h1{
     animation: fadeIn 1s forwards, slideUp 1s forwards;
 }
 
-.image3{
+#image3{
     position: absolute;
     top: 25%;
     left: 75%;
@@ -79,7 +79,7 @@ h1{
     animation: fadeIn 1s forwards, slideUp 1s forwards;
 }
 
-.image4{
+#image4{
     position: absolute;
     top: 25%;
     left: 12.5%;
@@ -93,7 +93,7 @@ h1{
     animation: fadeIn 1s forwards, slideUp 1s forwards;
 }
 
-.image5{
+#image5{
     position: absolute;
     top: 75%;
     left: 7.5%;
@@ -168,6 +168,7 @@ background-color: rgb(251, 233, 183);
     font-size: 20px;
     color: midnightblue;
     text-align: center;
+    opacity: 0;
 }
 
 #paragraph2{
@@ -179,6 +180,7 @@ background-color: rgb(251, 233, 183);
     font-size: 20px;
     color: midnightblue;
     text-align: center;
+    opacity: 0;
 }
 
 #paragraph3{
@@ -190,6 +192,7 @@ background-color: rgb(251, 233, 183);
     font-size: 20px;
     color: midnightblue;
     text-align: center;
+    opacity: 0;
 }
 
 #paragraph4{
@@ -201,6 +204,7 @@ background-color: rgb(251, 233, 183);
     font-size: 20px;
     color: midnightblue;
     text-align: center;
+    opacity: 0;
 }
 
 @keyframes fadeIn {
