@@ -1,52 +1,71 @@
-// makes the button slide down while fading out.
-addEventListener("DOMContentLoaded", function() {
-    let startlearn = document.getElementById("learn-more");
-    let image2 = document.getElementsByClassName("image2")[0];
-    let image3 = document.getElementsByClassName("image3")[0];
-    let image4 = document.getElementsByClassName("image4")[0];
-    let image5 = document.getElementsByClassName("image5")[0];
-    startlearn.addEventListener("click", function() {
+document.addEventListener("DOMContentLoaded", function () {
+    const startlearn = document.getElementById("learn-more");
+    
+    // each image is linked to the paragraph it toggles
+    const pairs = [
+        { img: document.getElementById("image5"), cls: "animate-I5", p: document.getElementById("paragraph1") },
+        { img: document.getElementById("image4"), cls: "animate-I4", p: document.getElementById("paragraph2") },
+        { img: document.getElementById("image3"), cls: "animate-I3", p: document.getElementById("paragraph3") },
+        { img: document.getElementById("image2"), cls: "animate-I2", p: document.getElementById("paragraph4") }
+    ];
+
+    let started = false;
+    let activePair = null;
+
+    function animateParagraph(paragraph, animationName, onComplete) {
+        paragraph.style.animation = "none";
+        void paragraph.offsetWidth;
+        paragraph.style.animation = animationName + " 1s forwards";
+        paragraph.onanimationend = function (event) {
+            if (event.animationName !== animationName) return;
+            paragraph.onanimationend = null;
+            if (onComplete) onComplete();
+        };
+    }
+
+    // button: slides down + fades out, then the images move to the left
+    startlearn.addEventListener("click", function () {
+        if (started) return;
+        started = true;
+
         startlearn.style.animation = "slideDown 1s forwards, fadeOut 1s forwards";
-            setTimeout(function() {
+        setTimeout(function () {
             startlearn.style.display = "none";
         }, 1000);
-        image2.classList.add("animate-I2");
-        image3.classList.add("animate-I3");
-        image4.classList.add("animate-I4");
-        image5.classList.add("animate-I5");
 
+        pairs.forEach(function (pair) {
+            pair.img.classList.add(pair.cls);
+        });
     });
-})
 
-let showpP1 = document.getElementById("I5paragraph1");
-showpP1.addEventListener("click", function() {
-    showpP1.style.display = "block";
-    showpP2.style.display = "none";
-    showpP3.style.display = "none";
-    showpP4.style.display = "none";
-});
+    // an image becomes clickable only once ITS move animation has finished
+    pairs.forEach(function (pair) {
+        pair.img.addEventListener("animationend", function (e) {
+            if (e.animationName.indexOf("slideCenter") === 0) {
+                pair.img.classList.add("clickable");
+            }
+        });
 
-let showpP2 = document.getElementById("I4paragraph2");
-showpP2.addEventListener("click", function() {
-    showpP1.style.display = "none";
-    showpP2.style.display = "block";
-    showpP3.style.display = "none";
-    showpP4.style.display = "none";
-});
+        // toggle: click shows the text, click again hides it (others get hidden)
+        pair.img.addEventListener("click", function () {
+            if (!pair.img.classList.contains("clickable")) return;
 
-let showpP3 = document.getElementById("I3paragraph3");
-showpP3.addEventListener("click", function() {
-    showpP1.style.display = "none";
-    showpP2.style.display = "none";
-    showpP3.style.display = "block";
-    showpP4.style.display = "none";
-});
+            const isVisible = activePair === pair;
+            activePair = isVisible ? null : pair;
 
+            pairs.forEach(function (other) {
+                if (other === pair && !isVisible) return;
+                if (other.p.style.display !== "block") return;
 
-let showpP4 = document.getElementById("I2paragraph4");
-showpP4.addEventListener("click", function() {
-    showpP1.style.display = "none";
-    showpP2.style.display = "none";
-    showpP3.style.display = "none";    
-    showpP4.style.display = "block";
+                animateParagraph(other.p, "fadeOut", function () {
+                    other.p.style.display = "none";
+                });
+            });
+
+            if (!isVisible) {
+                pair.p.style.display = "block";
+                animateParagraph(pair.p, "fadeIn");
+            }
+        });
+    });
 });
