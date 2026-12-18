@@ -3,10 +3,10 @@ document.addEventListener("DOMContentLoaded", function () {
     
     // each image is linked to the paragraph it toggles
     const pairs = [
-        { img: document.getElementById("image5"), cls: "animate-I5", p: document.getElementById("paragraph1") },
-        { img: document.getElementById("image4"), cls: "animate-I4", p: document.getElementById("paragraph2") },
-        { img: document.getElementById("image3"), cls: "animate-I3", p: document.getElementById("paragraph3") },
-        { img: document.getElementById("image2"), cls: "animate-I2", p: document.getElementById("paragraph4") }
+        { img: document.getElementById("image5"), cls: "animate-I5", sizeUp: "SizeUpI5", p: document.getElementById("paragraph1") },
+        { img: document.getElementById("image4"), cls: "animate-I4", sizeUp: "SizeUpI4", p: document.getElementById("paragraph2") },
+        { img: document.getElementById("image3"), cls: "animate-I3", sizeUp: "SizeUpI3", p: document.getElementById("paragraph3") },
+        { img: document.getElementById("image2"), cls: "animate-I2", sizeUp: "SizeUpI2", p: document.getElementById("paragraph4") }
     ];
 
     let started = false;
@@ -21,6 +21,12 @@ document.addEventListener("DOMContentLoaded", function () {
             paragraph.onanimationend = null;
             if (onComplete) onComplete();
         };
+    }
+
+    function animateImage(pair, direction) {
+        pair.img.style.animation = "none";
+        void pair.img.offsetWidth;
+        pair.img.style.animation = pair.sizeUp + " 1s " + direction + " forwards";
     }
 
     // button: slides down + fades out, then the images move to the left
@@ -51,7 +57,15 @@ document.addEventListener("DOMContentLoaded", function () {
             if (!pair.img.classList.contains("clickable")) return;
 
             const isVisible = activePair === pair;
+            const previousPair = activePair;
             activePair = isVisible ? null : pair;
+
+            if (previousPair) {
+                animateImage(previousPair, "reverse");
+            }
+            if (!isVisible) {
+                animateImage(pair, "normal");
+            }
 
             pairs.forEach(function (other) {
                 if (other === pair && !isVisible) return;
