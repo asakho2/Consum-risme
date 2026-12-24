@@ -296,7 +296,7 @@ background-color: rgb(251, 233, 183);
     animation: slideCenterLeft2 1s forwards;
 }
 
-@media (max-width: 768px) {
+@media (max-width: 1080px) {
 
     h1{
         font-size: 15px;
