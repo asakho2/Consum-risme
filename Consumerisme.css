@@ -171,7 +171,7 @@ background-color: rgb(251, 233, 183);
 
 #paragraph1{
     position: absolute;
-    top: 22.5%;
+    top: 27.5%;
     left: 50%;
     transform: translate(-50%, -50%);
     font-family: oswald;
@@ -183,7 +183,7 @@ background-color: rgb(251, 233, 183);
 
 #paragraph2{
     position: absolute;
-    top: 42.5%;
+    top: 47.5%;
     left: 50%;
     transform: translate(-50%, -50%);
     font-family: oswald;
@@ -296,60 +296,77 @@ background-color: rgb(251, 233, 183);
     animation: slideCenterLeft2 1s forwards;
 }
 
-/*@media (max-width: 768px) {
-    #image {
-        top: 8px;
-        left: 8px;
-        transform: none;
-        width: 64px;
-        height: 64px;
-        animation: fadeIn 1s forwards;
+@media (max-width: 768px) {
+
+    h1{
+        font-size: 15px;
     }
 
-    #image1 {
-        width: 28vw;
-        max-width: 220px;
+    h2{
+        font-size: 15px;
     }
 
     #image2 {
-        width: 17vw;
-        max-width: 150px;
+        height: 22.5%;
+        padding:2.5px;
     }
 
     #image3 {
-        width: 19vw;
-        max-width: 170px;
+        height: 15%;
+        padding:2.5px;
     }
 
     #image4 {
-        width: 14vw;
-        max-width: 120px;
+        height: 10%;
+        padding:2.5px;
     }
 
     #image5 {
-        width: 28vw;
-        max-width: 220px;
-        left: 15%;
+        height: 12.5%;
+        padding:2.5px;
     }
 
-    #image1,
-    #image2,
-    #image3,
-    #image4,
-    #image5 {
-        transform: translate(-50%, -50%);
-        height: auto;
-        max-height: 45vh;
-        object-fit: contain;
-        box-sizing: border-box;
-        animation: fadeIn 1s forwards;
+    #paragraph1, #paragraph2, #paragraph3, #paragraph4 {
+        font-size: 10px;
     }
 
-    #learn-more {
-        width: 90px;
-        height: 44px;
-        transform: translate(-50%, -50%);
-        font-size: 13px;
-        animation: fadeIn 1s forwards;
-    }
-}*/
+@keyframes slideCenterRight1 {
+    from {transform: translateY(-50%); opacity: 1;}
+    to   {transform: translateY(-50%); opacity: 1; left: 0%; top: 11.75%; height:12.5%; width: 25%;}
+}
+
+@keyframes slideCenterRight2 {
+    from {transform: translateY(-50%); opacity: 1;}
+    to   {transform: translateY(-50%); opacity: 1; left: 0%; top: 32.5%; height:12.5%; width: 12.5%;}
+}
+
+@keyframes slideCenterLeft1 {
+    from {transform: translateY(-50%); opacity: 1;}
+    to   {transform: translateY(-50%); opacity: 1; left: 0%; top: 52.5%; height:12.5%; width: 17.5%;}
+}
+
+@keyframes slideCenterLeft2 {
+    from {transform: translateY(-50%); opacity: 1;}
+    to   {transform: translateY(-50%); opacity: 1; left: 0%; top: 80%; height:22.5%; width: 15%;}
+}
+
+    @keyframes SizeUpI5 {
+    from {transform: translateY(-50%); opacity: 1; left: 0%; top: 12%; height:12.5%; width: 25%;}
+    to   {transform: translateY(-50%); opacity: 1; left: 0%; top: 12%; height:18.75%; width: 37.5%;}
+}
+
+@keyframes SizeUpI4 {
+    from {transform: translateY(-50%); opacity: 1; left: 0%; top: 32.5%; height:12.5%; width: 12.5%;}
+    to   {transform: translateY(-50%); opacity: 1; left: 0%; top: 32.5%; height:18.75%; width: 18.75%;}
+}
+
+@keyframes SizeUpI3 {
+    from {transform: translateY(-50%); opacity: 1; left: 0%; top: 52.5%; height:12.5%; width: 17.5%;}
+    to   {transform: translateY(-50%); opacity: 1; left: 0%; top: 52.5%; height:18.75%; width: 26.25%;}
+}
+
+@keyframes SizeUpI2 {
+    from {transform: translateY(-50%); opacity: 1; left: 0%; top: 80%; height:22.5%; width: 15%;}
+    to   {transform: translateY(-50%); opacity: 1; left: 0%; top: 80%; height:33.75%; width: 22.5%;}
+}
+}
