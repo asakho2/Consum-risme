@@ -298,6 +298,12 @@ background-color: rgb(251, 233, 183);
 
 @media (max-width: 1080px) {
 
+    #image {
+        height: 50px;
+        width: 50px;
+        top: 4.25%;
+    }
+
     h1{
         font-size: 15px;
     }
@@ -324,6 +330,23 @@ background-color: rgb(251, 233, 183);
     #image5 {
         height: 12.5%;
         padding:2.5px;
+    }
+
+    #image9 {
+        height: 50px;
+        width: 450px;
+    }
+
+    #canvas, #canvas1, #canvas2 {
+    height: 11.25%;
+    }
+
+    #canvas1 {
+        top: 32.5%
+    }
+
+    #canvas2 {
+        top: 37.5%
     }
 
     #paragraph1, #paragraph2, #paragraph3, #paragraph4 {
