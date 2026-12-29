@@ -1,5 +1,7 @@
 document.addEventListener("DOMContentLoaded", function () {
     const startlearn = document.getElementById("learn-more");
+    const hintText = document.getElementById("text-hint");
+    const topImage = document.getElementById("image5");
     
     // each image is linked to the paragraph it toggles
     const pairs = [
@@ -38,6 +40,24 @@ document.addEventListener("DOMContentLoaded", function () {
         setTimeout(function () {
             startlearn.style.display = "none";
         }, 1000);
+
+        function showHint() {
+            hintText.classList.remove("hint-hidden");
+            topImage.classList.add("hint-pulse");
+            hintText.classList.add("hint-visible");
+
+            setTimeout(hideHint, 3000);
+        }
+
+        function hideHint() {
+            topImage.classList.remove("hint-pulse");
+            hintText.classList.remove("hint-visible");
+            hintText.classList.add("hint-hidden");
+
+            setTimeout(showHint, 11000);
+        }
+
+        setTimeout(showHint, 5000);
 
         pairs.forEach(function (pair) {
             pair.img.classList.add(pair.cls);
