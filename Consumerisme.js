@@ -13,6 +13,38 @@ document.addEventListener("DOMContentLoaded", function () {
 
     let started = false;
     let activePair = null;
+    let hintLoopEnabled = false;
+    let hintTimer = null;
+
+    function showHint() {
+        if (!hintLoopEnabled) return;
+
+        hintText.classList.remove("hint-hidden");
+        topImage.classList.add("hint-pulse");
+        hintText.classList.add("hint-visible");
+        hintTimer = setTimeout(hideHint, 3000);
+    }
+
+    function hideHint() {
+        if (!hintLoopEnabled) return;
+
+        topImage.classList.remove("hint-pulse");
+        hintText.classList.remove("hint-visible");
+        hintText.classList.add("hint-hidden");
+        hintTimer = setTimeout(showHint, 11000);
+    }
+
+    function disableHintLoop() {
+        hintLoopEnabled = false;
+        if (hintTimer !== null) {
+            clearTimeout(hintTimer);
+            hintTimer = null;
+        }
+
+        topImage.classList.remove("hint-pulse");
+        hintText.classList.remove("hint-visible");
+        hintText.classList.add("hint-hidden");
+    }
 
     function animateParagraph(paragraph, animationName, onComplete) {
         paragraph.style.animation = "none";
@@ -41,28 +73,15 @@ document.addEventListener("DOMContentLoaded", function () {
             startlearn.style.display = "none";
         }, 1000);
 
-        function showHint() {
-            hintText.classList.remove("hint-hidden");
-            topImage.classList.add("hint-pulse");
-            hintText.classList.add("hint-visible");
-
-            setTimeout(hideHint, 3000);
-        }
-
-        function hideHint() {
-            topImage.classList.remove("hint-pulse");
-            hintText.classList.remove("hint-visible");
-            hintText.classList.add("hint-hidden");
-
-            setTimeout(showHint, 11000);
-        }
-
-        setTimeout(showHint, 5000);
+        hintLoopEnabled = true;
+        hintTimer = setTimeout(showHint, 5000);
 
         pairs.forEach(function (pair) {
             pair.img.classList.add(pair.cls);
         });
     });
+
+    topImage.addEventListener("click", disableHintLoop);
 
     // an image becomes clickable only once ITS move animation has finished
     pairs.forEach(function (pair) {
